@@ -1,0 +1,5 @@
+db.url=jdbc:mysql://127.0.0.1:3306/colegio?connectionTimeZone=UTC&connectTimeout=5000&socketTimeout=10000
+db.user=colegio_app
+db.password=REEMPLAZAR_CON_CLAVE_LOCAL
+# Activar al servir por HTTPS; Tomcat también marca Secure si la petición es HTTPS.
+session.cookie.secure=false

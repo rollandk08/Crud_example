@@ -1,0 +1,7 @@
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<header><a href="${pageContext.request.contextPath}/">Colegio · ISAM</a><nav aria-label="Principal">
+<a href="${pageContext.request.contextPath}/alumnos">Alumnos</a><a href="${pageContext.request.contextPath}/profesores">Profesores</a><a href="${pageContext.request.contextPath}/cursos">Cursos</a><a href="${pageContext.request.contextPath}/matriculas">Matrículas</a></nav>
+<c:if test="${not empty sessionScope.usuarioLogueado}"><span><c:out value="${sessionScope.usuarioLogueado.username}"/> · <c:out value="${sessionScope.usuarioLogueado.rol}"/></span>
+<form method="post" action="${pageContext.request.contextPath}/logout" class="inline"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><button type="submit">Cerrar sesión</button></form></c:if></header>
+<c:if test="${not empty error}"><p class="error" role="alert"><c:out value="${error}"/></p></c:if>
+<c:if test="${not empty mensaje}"><p class="success" role="status"><c:out value="${mensaje}"/></p></c:if>
