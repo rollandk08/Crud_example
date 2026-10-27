@@ -1,20 +1,73 @@
-/target/
-/build/
-/lib/
+# Maven y archivos generados (en cualquier subcarpeta)
+target/
+build/
+out/
 *.class
 *.war
+*.ear
+*.jar
+!/.mvn/wrapper/maven-wrapper.jar
+
+# JDK y herramientas instaladas: se instalan por separado
+/docs/oracleJdk-27/
+**/oracleJdk-*/
+**/jdk-*/
+**/jre-*/
+**/apache-maven-*/
+**/apache-tomcat-*/
+/devtools/
+/tools/
+/lib/
+
+# Archivos comprimidos, instaladores y respaldos
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.exe
+*.msi
+*.bak
+*.bundle
+backups/
+
+# Configuración privada y credenciales
+.env
+.env.*
+!.env.example
+/config/*.properties
+!/config/*.properties.example
+**/settings-security.xml
+**/settings.xml
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Servidores, logs y datos del laboratorio
+jenkins-home/
+JENKINS_HOME/
+logs/
 *.log
+*.pid
+/.lab/
+
+# Editores y archivos del sistema operativo
 .idea/
 .settings/
 .classpath
 .project
 .vscode/*
 !.vscode/extensions.json
-.env*
-!*.example
-/config/*.properties
-!/config/*.properties.example
-/backups/
-/tools/
-*.sql.bak
-/.lab/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+
+# Conservar fuentes, scripts SQL ficticios y Maven Wrapper en Git
+!mvnw
+!mvnw.cmd
+!/.mvn/
+!/.mvn/wrapper/
+!/.mvn/wrapper/maven-wrapper.properties
