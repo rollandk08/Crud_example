@@ -36,6 +36,16 @@ class WebSecurityIT {
   String login(String role) throws Exception {String csrf=token(get("/login").body());assertEquals(302,post("/login",Map.of("username",role,"password","DemoISAM2026!","csrfToken",csrf)).statusCode());return token(get("/").body());}
   String session(){return cookies.getCookieStore().getCookies().stream().filter(c->c.getName().equals("JSESSIONID")).map(HttpCookie::getValue).findFirst().orElseThrow();}
  }
+ @Test void navigationAndButtonsRenderUtf8() throws Exception {
+  Browser b=new Browser();b.login("ADMIN");
+  for(String path:List.of("/","/alumnos","/profesores","/cursos","/matriculas","/alumnos?accion=nuevo","/profesores?accion=nuevo","/cursos?accion=nuevo","/matriculas?accion=nuevo")){
+   var response=b.get(path);assertEquals(200,response.statusCode(),path);
+   assertTrue(response.headers().firstValue("content-type").orElse("").toLowerCase(Locale.ROOT).contains("charset=utf-8"),path);
+   String html=response.body();
+   for(String text:List.of("Colegio · ISAM","Matrículas","Cerrar sesión"))assertTrue(html.contains(text),path+": "+text);
+   assertFalse(html.contains("Ã"),path);assertFalse(html.contains("Â"),path);assertFalse(html.contains("\uFFFD"),path);
+  }
+ }
  @Test void loginCsrfFixationAndLogout() throws Exception {
   Browser b=new Browser();assertEquals(302,b.get("/alumnos").statusCode());HttpResponse<String> page=b.get("/login");assertEquals(200,page.statusCode());
   String cookie=page.headers().firstValue("set-cookie").orElseThrow();assertTrue(cookie.contains("HttpOnly"));assertTrue(cookie.contains("SameSite=Lax"));String oldSession=b.session();String csrf=b.token(page.body());
