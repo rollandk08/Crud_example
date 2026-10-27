@@ -1,10 +1,19 @@
 package filter;
 import java.io.IOException;
-import javax.servlet.*;
-import javax.servlet.http.*;
-import model.Usuario;
-import security.*;
 import java.util.Set;
+
+import javax.servlet.Filter;
+import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
+import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import model.Usuario;
+import security.AccessPolicy;
+import security.Csrf;
 /** Mapeado explícitamente en web.xml para controlar el orden. */
 public class AuthFilter implements Filter {
  public void doFilter(ServletRequest request,ServletResponse response,FilterChain chain) throws IOException,ServletException {
